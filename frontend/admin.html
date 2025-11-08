@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Library - Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p style="color: var(--muted-text); margin-top: 6px;">Monitor library usage and manage book inventory.</p>
+      </div>
+      <button class="secondary" id="adminLogoutBtn">Log Out</button>
+    </div>
+
+    <div class="card" style="margin-bottom: 32px;">
+      <h2>Key Metrics</h2>
+      <div class="dashboard-grid" id="statsGrid"></div>
+      <p class="error-message" id="statsError" style="display:none; margin-top: 16px;"></p>
+    </div>
+
+    <div class="card" style="margin-bottom: 32px;">
+      <div class="section-header">
+        <h2>Seat Management</h2>
+        <div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; margin-right: 16px;">
+            <span style="display:inline-block; width:18px; height:18px; background:#1a202c; border-radius:6px;"></span>
+            Available
+          </span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="display:inline-block; width:18px; height:18px; background:#a0aec0; border-radius:6px;"></span>
+            Reserved
+          </span>
+        </div>
+      </div>
+
+      <div id="adminSeatGrid" class="seat-grid"></div>
+      <div id="seatDetails" style="margin-top: 24px; padding: 16px; background: #edf2f7; border-radius: 8px;">
+        <p id="seatInfoText" style="color: var(--muted-text);">Click on a seat to see details</p>
+      </div>
+      <p class="error-message" id="seatError" style="display:none; margin-top: 16px;"></p>
+    </div>
+
+    <div class="card" style="margin-bottom: 32px;">
+      <div class="section-header">
+        <h2>Issued Books</h2>
+        <p style="color: var(--muted-text);">View which students have reserved which books</p>
+      </div>
+
+      <div id="issuedBooksContainer">
+        <p style="color: var(--muted-text); text-align: center;">Loading issued books...</p>
+      </div>
+      <p class="error-message" id="issuedBooksError" style="display:none; margin-top: 16px;"></p>
+      <p class="success-message" id="issuedBooksSuccess" style="display:none; margin-top: 16px;"></p>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <h2>Book Management</h2>
+      </div>
+
+      <form id="addBookForm" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 16px;">
+        <input type="text" id="bookTitle" placeholder="Book title" required style="flex:1; min-width:220px;">
+        <input type="text" id="bookAuthor" placeholder="Author" required style="flex:1; min-width:220px;">
+        <button type="submit">Add Book</button>
+      </form>
+      <p class="success-message" id="bookAddSuccess" style="display:none;"></p>
+      <p class="error-message" id="bookAddError" style="display:none;"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status / Issued To</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="booksTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
+
+

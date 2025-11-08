@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Library - Student Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>Welcome, <span id="studentName">Student</span></h1>
+        <p style="color: var(--muted-text); margin-top: 6px;">Manage your library seat and books.</p>
+      </div>
+      <button class="secondary" id="logoutBtn">Log Out</button>
+    </div>
+
+    <!-- Home Page View -->
+    <div id="homeView" class="view">
+      <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px;">
+        <div class="card" style="cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;" id="seatsCard">
+          <div style="text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 16px;">🪑</div>
+            <h2>Seats</h2>
+            <p style="color: var(--muted-text); margin-top: 8px;">Reserve or cancel your library seat</p>
+          </div>
+        </div>
+
+        <div class="card" style="cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;" id="booksCard">
+          <div style="text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📚</div>
+            <h2>Books</h2>
+            <p style="color: var(--muted-text); margin-top: 8px;">Browse and issue books (Max 5 books)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seats View -->
+    <div id="seatsView" class="view" style="display: none;">
+      <div class="card" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <div>
+            <h2>Seat Reservation</h2>
+            <button class="secondary" id="backToHomeFromSeats" style="margin-top: 8px;">← Back to Home</button>
+          </div>
+          <div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; margin-right: 16px;">
+              <span style="display:inline-block; width:18px; height:18px; background:#1a202c; border-radius:6px;"></span>
+              Available
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <span style="display:inline-block; width:18px; height:18px; background:#a0aec0; border-radius:6px;"></span>
+              Reserved
+            </span>
+          </div>
+        </div>
+
+        <div id="seatGrid" class="seat-grid"></div>
+
+        <div style="margin-top: 24px; padding: 16px; background: #edf2f7; border-radius: 8px;">
+          <p id="selectedSeatInfo" style="color: var(--muted-text); margin-bottom: 12px;">
+            Select a seat to reserve or manage your current reservation
+          </p>
+          <div style="display: flex; gap: 12px;">
+            <button id="reserveBtn" disabled>Reserve This Seat</button>
+            <button id="cancelBtn" class="danger" disabled>Unreserve My Seat</button>
+          </div>
+        </div>
+        <p class="error-message" id="seatError" style="display:none; margin-top: 16px;"></p>
+        <p class="success-message" id="seatSuccess" style="display:none; margin-top: 16px;"></p>
+      </div>
+    </div>
+
+    <!-- Books View -->
+    <div id="booksView" class="view" style="display: none;">
+      <div class="card" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <div>
+            <h2>Available Books</h2>
+            <button class="secondary" id="backToHomeFromBooks" style="margin-top: 8px;">← Back to Home</button>
+          </div>
+        </div>
+
+        <div id="availableBooksContainer" class="cards"></div>
+        <p id="noAvailableBooks" style="display:none; color: var(--muted-text); text-align: center; margin-top: 16px;">No books available at the moment.</p>
+        <p class="error-message" id="availableBooksError" style="display:none; margin-top: 16px;"></p>
+        <p class="success-message" id="availableBooksSuccess" style="display:none; margin-top: 16px;"></p>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>My Issued Books</h2>
+          <p style="color: var(--muted-text);" id="bookCountInfo">You have <span id="issuedBookCount">0</span> / 5 books issued</p>
+        </div>
+
+        <div id="issuedBooksContainer" class="cards"></div>
+        <p id="noBooks" style="display:none; color: var(--muted-text); text-align: center;">No books issued currently.</p>
+        <p class="error-message" id="bookError" style="display:none; margin-top: 16px;"></p>
+        <p class="success-message" id="bookSuccess" style="display:none; margin-top: 16px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/student.js"></script>
+</body>
+
+</html>
